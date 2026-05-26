@@ -1,0 +1,17 @@
+# Terraform state — contains account IDs, resource ARNs, secrets
+terraform.tfstate
+terraform.tfstate.backup
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Local var overrides — may contain account-specific values
+terraform.tfvars
+*.auto.tfvars
+
+# Python
+tests/.venv
+__pycache__
+*.pyc
+.pytest_cache

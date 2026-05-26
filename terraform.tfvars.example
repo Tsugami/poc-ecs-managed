@@ -1,0 +1,13 @@
+aws_region           = "us-east-1"
+cluster_name         = "ecs-managed-cluster"
+app_name             = "nginx-app"
+environment          = "dev"
+
+# Managed instances compute config
+monitoring           = "BASIC"
+capacity_option_type = "ON_DEMAND"
+vcpu_count_min       = 1
+vcpu_count_max       = 4
+memory_mib_min       = 512
+memory_mib_max       = 4096
+storage_size_gib     = 30

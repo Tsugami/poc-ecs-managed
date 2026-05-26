@@ -1,0 +1,21 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudWatchLogsDescribeStreams",
+      "Effect": "Allow",
+      "Action": [
+        "logs:DescribeLogStreams"
+      ],
+      "Resource": "arn:aws:logs:{{AWS_REGION}}:{{ACCOUNT_ID}}:log-group:/ecs/{{APP_NAME}}"
+    },
+    {
+      "Sid": "CloudWatchLogsGetEvents",
+      "Effect": "Allow",
+      "Action": [
+        "logs:GetLogEvents"
+      ],
+      "Resource": "arn:aws:logs:{{AWS_REGION}}:{{ACCOUNT_ID}}:log-group:/ecs/{{APP_NAME}}:log-stream:*"
+    }
+  ]
+}
