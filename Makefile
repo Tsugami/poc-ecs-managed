@@ -249,31 +249,6 @@ debug-sg: ## security groups for managed instances + VPC endpoints
 .PHONY: debug-all
 debug-all: debug-service debug-instances debug-connectivity debug-iam debug-logs ## run all debug targets
 
-# ── MCP / Claude ─────────────────────────────────────────────────────────────
-
-GRAFANA_URL              ?= https://grafana.arcamh.com
-GRAFANA_TOKEN            ?=
-GRAFANA_CF_CLIENT_ID     ?=
-GRAFANA_CF_CLIENT_SECRET ?=
-CLAUDE_JSON              := $(HOME)/.claude.json
-
-.PHONY: mcp-grafana
-mcp-grafana: ## configure grafana MCP server in ~/.claude.json
-	@test -n "$(GRAFANA_TOKEN)" || { echo "Error: GRAFANA_TOKEN is required"; exit 1; }
-	@jq --arg url    "$(GRAFANA_URL)" \
-	    --arg token  "$(GRAFANA_TOKEN)" \
-	    --arg cf_id  "$(GRAFANA_CF_CLIENT_ID)" \
-	    --arg cf_sec "$(GRAFANA_CF_CLIENT_SECRET)" \
-	    '.mcpServers.grafana = {
-	      "command": "mcp-grafana",
-	      "env": {
-	        "GRAFANA_URL": $$url,
-	        "GRAFANA_SERVICE_ACCOUNT_TOKEN": $$token,
-	        "GRAFANA_EXTRA_HEADERS": ("{\"CF-Access-Client-Id\": \"" + $$cf_id + "\", \"CF-Access-Client-Secret\": \"" + $$cf_sec + "\"}")
-	      }
-	    }' $(CLAUDE_JSON) > /tmp/.claude.tmp && mv /tmp/.claude.tmp $(CLAUDE_JSON)
-	@echo "Grafana MCP configured in $(CLAUDE_JSON)"
-
 # ── Help ─────────────────────────────────────────────────────────────────────
 
 .PHONY: help
