@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<!-- DEBUG: Response from grafana.arcamh.com/api/search?type=dash-db -->
+<!-- Status: 200 but Content-Type: text/html (Cloudflare Access login page) -->
+<!-- Root cause: MCP token not passing Cloudflare Access authentication -->
+<!-- The request is being intercepted by Cloudflare Access before reaching Grafana -->
+<!-- Fix options:
+     1. Add CF_Access-Client-Id and CF_Access-Client-Secret headers (Cloudflare Service Token)
+     2. Configure MCP with a valid Cloudflare Access JWT cookie (CF_Authorization)
+-->
+
+<!-- Raw response below -->
